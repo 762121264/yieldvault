@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>YieldVault — Weather Dashboard</title>
+  <title>YieldVault — Weather Dashboard Demo</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>YieldVault Weather Dashboard</h1>
+      <h1>YieldVault Weather Dashboard Demo</h1>
+      <p>This repository is a weather demo; account authentication is not yet implemented.</p>
     </header>
 
     <main>
       <div class="controls">
-        <input id="city-input" placeholder="Enter city (e.g., London)" aria-label="City" />
+        <input id="city-input" placeholder="Enter city (e.g., Kampala)" aria-label="City" />
         <button id="search-btn">Search</button>
         <button id="loc-btn">Use My Location</button>
       </div>
@@ -35,11 +36,11 @@
     </main>
 
     <footer>
-      Powered by OpenWeatherMap — add your API key in <code>config.js</code>
+      Weather data by OpenWeatherMap. Local demo configuration: <code>config.js</code>.
     </footer>
   </div>
 
-  <script src="config.example.js"></script>
+  <script src="config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

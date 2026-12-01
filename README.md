@@ -1,29 +1,40 @@
-# YieldVault — Weather Dashboard
+# YieldVault — project status
 
-A simple single-page Weather Dashboard that fetches current weather data from the OpenWeatherMap public API. This is a starter front-end app (HTML/CSS/JS) intended for local use or static hosting.
+> **Important:** This repository is currently a weather-dashboard starter, not a savings, banking, or investment application. It does not yet contain user accounts, authentication, balances, deposits, withdrawals, or investment functionality.
 
-Features
-- Search weather by city name
-- Use browser geolocation to get weather for your current location
-- Displays temperature, description, humidity, wind speed, and an icon
+## Current weather-demo features
+- Search current weather by city.
+- Request weather for the browser's current location.
+- Display temperature, description, humidity, wind speed, and an icon.
 
-Quickstart
-1. Clone the repo:
-   git clone https://github.com/762121264/yieldvault.git
-2. Create a config file with your OpenWeatherMap API key:
-   - Copy config.example.js to config.js and replace YOUR_API_KEY_HERE with your key.
-     cp config.example.js config.js
-3. Serve the folder with a static server (or open index.html directly, but some browsers restrict geolocation/XML requests when opened from the file system):
-   - Python 3: python -m http.server 8000
-   - Then open http://localhost:8000 in your browser.
+## Run locally
+1. Clone the repository:
+   `git clone https://github.com/762121264/yieldvault.git`
+2. Copy the example configuration:
+   `cp config.example.js config.js`
+3. Add a valid OpenWeatherMap key to `config.js`.
+4. Start a local static server, for example:
+   `python -m http.server 8000`
+5. Open `http://localhost:8000`.
 
-Get an API key
-- Sign up at https://openweathermap.org/ to get a free API key.
+The page loads `config.js` (not `config.example.js`). The real `config.js` file is ignored by Git.
 
-Deployment
-- This is a static site and can be deployed to GitHub Pages, Netlify, Vercel, or any static hosting provider.
+## API-key security warning
+A key placed in browser JavaScript is visible to visitors through browser developer tools and network requests. Ignoring `config.js` prevents accidental commits, but **does not make a browser-delivered key secret**. Use a server-side API proxy with the key stored in the hosting provider's server environment for any public deployment. Do not reuse a weather API key as an authentication credential.
 
-Next steps you might want me to do
-- Add forecast (5-day) view
-- Use a build tool (React/Vite) for better UX
-- Store API key securely using server-side proxy or environment variables for production
+## Authentication status
+There is currently no authentication implementation. In particular, the app has no registration or login flow, password handling, sessions, access tokens, refresh tokens, role checks, or protected data. See [AUTHENTICATION.md](AUTHENTICATION.md) for the proposed secure foundation and implementation checklist.
+
+## Proposed next phase
+Before this project is used for any real financial purpose, it needs a properly configured identity provider, server-side authorization, database access controls, security review, and applicable legal/compliance review. The next implementation should be a **sandbox-only demonstration**; do not collect real deposits, promise returns, or handle real financial credentials.
+
+## Deployment
+The current weather demo can be hosted as a static site. A future authenticated application will also need a trusted backend and a configured identity/database provider; static hosting alone is not sufficient for secure server-side authorization.
+
+
+## Authentication sandbox files
+- `auth-demo.html` and `auth-demo.js`: email/password sign-up, sign-in, session restoration, and sign-out using the official Supabase JavaScript client (pinned to v2.120.0).
+- `supabase-config.example.js`: configured with this project’s public URL and publishable key. These values are intended for browser use; never add a secret/service-role key.
+- `supabase-schema.sql`: minimal profile table with row-level security and per-user ownership policies.
+
+To activate the sandbox, create a Supabase project, configure the site's redirect URL in Auth settings, run `supabase-schema.sql` in its SQL editor, copy the example config to `supabase-config.js`, and enter the project's URL and publishable key. Add `supabase-config.js` to Git ignore before entering any values. Test email confirmation and password sign-in using a test-only account. This repository does not create a project or activate authentication by itself.
