@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="YieldVault authentication sandbox demonstration.">
+  <title>YieldVault — Authentication Sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .auth-card{max-width:520px;margin:2rem auto;padding:1.5rem;border:1px solid #ddd;border-radius:14px;background:#fff}
+    .auth-card label{display:block;margin:.8rem 0 .3rem}
+    .auth-card input{box-sizing:border-box;width:100%;padding:.8rem;border:1px solid #aaa;border-radius:8px}
+    .auth-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+    .auth-status{padding:.8rem;border-radius:8px;background:#f2f5f7;min-height:1.5rem;overflow-wrap:anywhere}
+    .warning{font-size:.92rem;padding:.8rem;background:#fff4d6;border-left:4px solid #b8860b}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>YieldVault</h1>
+      <p>Authentication sandbox — test accounts only</p>
+    </header>
+    <section class="auth-card" aria-labelledby="auth-title">
+      <h2 id="auth-title">Create account or sign in</h2>
+      <p class="warning">This is a technical demonstration only. It does not store money, provide financial services, or support deposits, withdrawals, or investments. Use a test email and never enter banking or payment credentials.</p>
+      <form id="auth-form">
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="email" required maxlength="254">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required minlength="8">
+        <div class="auth-actions">
+          <button type="button" id="signup-btn">Create test account</button>
+          <button type="submit" id="signin-btn">Sign in</button>
+          <button type="button" id="signout-btn" hidden>Sign out</button>
+        </div>
+      </form>
+      <p id="auth-status" class="auth-status" role="status" aria-live="polite">Checking configuration…</p>
+      <div id="account-panel" hidden>
+        <h3>Signed-in test account</h3>
+        <p id="account-email"></p>
+      </div>
+    </section>
+    <footer><a href="index.html">Return to weather demo</a></footer>
+  </main>
+  <script src="supabase-config.js"></script>
+  <script type="module" src="auth-demo.js"></script>
+</body>
+</html>
