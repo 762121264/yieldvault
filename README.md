@@ -34,7 +34,7 @@ The current weather demo can be hosted as a static site. A future authenticated 
 
 ## Authentication sandbox files
 - `auth-demo.html` and `auth-demo.js`: email/password sign-up, sign-in, session restoration, and sign-out using the official Supabase JavaScript client (pinned to v2.120.0).
-- `supabase-config.example.js`: placeholders for the project URL and publishable key. Copy to `supabase-config.js`; never add a secret/service-role key.
+- `supabase-config.example.js`: configured with this project’s public URL and publishable key. These values are intended for browser use; never add a secret/service-role key.
 - `supabase-schema.sql`: minimal profile table with row-level security and per-user ownership policies.
 
 To activate the sandbox, create a Supabase project, configure the site's redirect URL in Auth settings, run `supabase-schema.sql` in its SQL editor, copy the example config to `supabase-config.js`, and enter the project's URL and publishable key. Add `supabase-config.js` to Git ignore before entering any values. Test email confirmation and password sign-in using a test-only account. This repository does not create a project or activate authentication by itself.
